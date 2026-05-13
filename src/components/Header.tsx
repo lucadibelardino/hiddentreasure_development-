@@ -43,7 +43,7 @@ const Header: React.FC = () => {
                     <a href="#hero" className={styles.link} onClick={(e) => handleNavClick(e, 'hero')}>Home</a>
                     <a href="#features" className={styles.link} onClick={(e) => handleNavClick(e, 'features')}>The Villa</a>
                     <a href="#gallery" className={styles.link} onClick={(e) => handleNavClick(e, 'gallery')}>Gallery</a>
-                    <a href="#hero" className={styles.btn} onClick={(e) => handleNavClick(e, 'hero')}>Book Now</a>
+                    <a href="#contatti" className={styles.btn} onClick={(e) => { e.preventDefault(); navigate('/contatti'); }}>Prenota</a>
                 </nav>
             </div>
         </header>

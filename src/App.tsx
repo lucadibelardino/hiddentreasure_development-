@@ -5,8 +5,7 @@ import Hero from './components/Hero';
 import Features from './components/Features';
 import Gallery from './components/Gallery';
 import Footer from './components/Footer';
-import BookingPage from './components/BookingPage';
-import BookingSuccess from './components/BookingSuccess';
+import ContactPage from './components/ContactPage';
 
 const HomePage: React.FC = () => (
   <>
@@ -24,8 +23,7 @@ const App: React.FC = () => {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/book" element={<BookingPage />} />
-        <Route path="/book/success" element={<BookingSuccess />} />
+        <Route path="/contatti" element={<ContactPage />} />
       </Routes>
     </div>
   );
