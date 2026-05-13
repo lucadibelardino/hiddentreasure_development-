@@ -1,0 +1,29 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 3 days at 08:00 UTC to prevent Supabase free-tier pause (7-day inactivity limit)
+    - cron: '0 8 */3 * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          set -e
+          echo "Pinging Supabase at $(date -u)"
+          
+          # Query a real table to generate actual database activity
+          RESPONSE=$(curl -sf -X GET \
+            "$SUPABASE_URL/rest/v1/blocked_dates?select=count&limit=1" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Prefer: count=exact")
+          
+          echo "Response: $RESPONSE"
+          echo "Keep-alive ping successful at $(date -u)"

@@ -1,0 +1,345 @@
+/* BookingPage Styles */
+.page {
+    min-height: 100vh;
+    background: var(--color-background);
+    padding: 120px 1rem 4rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin-bottom: 2rem;
+    background: none;
+    border: none;
+    padding: 0.5rem 0;
+    font-family: inherit;
+}
+
+.backLink:hover {
+    color: var(--color-text);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+/* Form Section */
+.formSection {
+    animation: slideUp 0.5s ease-out;
+}
+
+.pageTitle {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-family-serif);
+}
+
+.pageSubtitle {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.formGroup label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 0.3px;
+}
+
+.optional {
+    font-weight: 400;
+    color: var(--color-text-light);
+    font-size: 0.8rem;
+}
+
+.formGroup input,
+.formGroup textarea {
+    padding: 0.9rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--color-text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: #001f3f;
+    box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.08);
+}
+
+.formGroup input.inputError,
+.formGroup textarea.inputError {
+    border-color: #e0354d;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: #bbb;
+}
+
+.errorMsg {
+    color: #e0354d;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.inputError {
+    border-color: #e0354d !important;
+}
+
+/* Submit Button */
+.submitBtn {
+    margin-top: 0.5rem;
+    padding: 1.1rem 2rem;
+    background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0, 31, 63, 0.3);
+    letter-spacing: 0.3px;
+}
+
+.submitBtn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(0, 31, 63, 0.4);
+}
+
+.submitBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submitBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.loadingText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+/* Summary Card */
+.summarySection {
+    position: sticky;
+    top: 100px;
+    animation: slideUp 0.6s ease-out;
+}
+
+.summaryCard {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.summaryTitle {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+    font-family: var(--font-family-serif);
+}
+
+.summaryBlock {
+    margin-bottom: 1rem;
+}
+
+.summaryLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--color-text-light);
+    margin-bottom: 0.25rem;
+}
+
+.summaryValue {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.summaryDivider {
+    height: 1px;
+    background: #eee;
+    margin: 1.2rem 0;
+}
+
+.priceBreakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.priceRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.totalRow span:first-child {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.totalPrice {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #001f3f;
+}
+
+/* Empty State */
+.emptyState {
+    text-align: center;
+    padding: 6rem 2rem;
+    animation: slideUp 0.5s ease-out;
+}
+
+.emptyIcon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.emptyState h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+}
+
+.emptyState p {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.backBtn {
+    padding: 0.9rem 2rem;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #c9a030 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+}
+
+.backBtn:hover {
+    transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .page {
+        padding: 100px 1rem 3rem;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .summarySection {
+        position: static;
+        order: -1;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .pageTitle {
+        font-size: 1.6rem;
+    }
+}

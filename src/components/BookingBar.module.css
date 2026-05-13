@@ -1,0 +1,450 @@
+/* Unified Bar Layout */
+.bar {
+    display: grid;
+    grid-template-columns: 2fr 1px 1fr auto;
+    align-items: center;
+    background: var(--color-white);
+    padding: 0.8rem;
+    border-radius: 50px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    width: 60vw;
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    position: relative;
+    z-index: 100;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.divider {
+    width: 1px;
+    height: 32px;
+    background-color: #ddd;
+}
+
+.field {
+    padding: 0.8rem 2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.field:hover {
+    background-color: #F7F7F7;
+}
+
+.field label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text);
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.displayRow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #222;
+    white-space: nowrap;
+}
+
+.placeholder {
+    font-weight: 400;
+    color: #717171;
+}
+
+.arrow {
+    color: #bbb;
+    font-size: 0.8rem;
+}
+
+/* SEARCH BUTTON */
+.searchBtn {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #D4AF37 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    transition: transform 0.2s;
+}
+
+.searchBtn:hover {
+    transform: scale(1.03);
+}
+
+/* POPOVERS (SHARED ELEMENT MORPH) */
+.popoverBase {
+    position: absolute;
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -40%) scale(0.95);
+    visibility: hidden;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-height: 0;
+}
+
+.popoverBase.calendarOpen {
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-height: 550px;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.popoverBase.guestOpen {
+    top: -20px;
+    left: calc(100% - 170px);
+    /* Centers roughly on the guest button since width is 340px */
+    width: 340px;
+    max-height: 300px;
+    transform: translate(-50%, -100%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.popoverContent {
+    width: 100%;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.popoverContent.active {
+    position: relative;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    transition-delay: 0.1s;
+}
+
+.popoverContent.inactive {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* Floating error message inside calendar */
+.inlineError {
+    color: #E0354D;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: #FFF0F0;
+    border-radius: 8px;
+    animation: fadeIn 0.2s;
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* GUEST CONTROLS */
+.guestRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guestRow h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #222;
+}
+
+.guestRow p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #717171;
+}
+
+.guestControls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.guestContentStack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.roundBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    color: #717171;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.roundBtn:hover:not(:disabled) {
+    border-color: black;
+    color: black;
+}
+
+.roundBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.guestCount {
+    font-size: 1.1rem;
+    font-weight: 600;
+    min-width: 1rem;
+    text-align: center;
+}
+
+
+/* PREMIUM CALENDAR STYLING - BLUE THEME */
+.dayContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.dayNumber {
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: normal;
+    color: #222;
+    margin-top: 1px;
+}
+
+.dayPrice {
+    font-size: 0.7rem;
+    color: #717171;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* OVERRIDE REACT DAY PICKER V9 */
+:global(.rdp-root) {
+    --rdp-accent-color: #001f3f;
+    --rdp-accent-background-color: rgba(0, 31, 63, 0.15);
+
+    /* Square cells, 56px each to match our bar */
+    --rdp-day-width: 56px;
+    --rdp-day-height: 56px;
+    --rdp-day_button-width: 56px;
+    --rdp-day_button-height: 56px;
+
+    /* Native continuous range bridging */
+    --rdp-range_middle-background-color: var(--rdp-accent-background-color);
+    --rdp-range_middle-color: var(--rdp-accent-color);
+
+    /* Start & End of selecting range styles natively match our pill design */
+    --rdp-range_start-date-background-color: var(--rdp-accent-color);
+    --rdp-range_end-date-background-color: var(--rdp-accent-color);
+    --rdp-range_start-color: white;
+    --rdp-range_end-color: white;
+    --rdp-today-color: var(--rdp-accent-color);
+
+    font-family: inherit;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+:global(.rdp-months) {
+    justify-content: center;
+    gap: 2rem;
+}
+
+:global(.rdp-caption_label) {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: capitalize;
+    color: #001f3f;
+}
+
+:global(.rdp-nav_button) {
+    color: #222;
+}
+
+:global(.rdp-head_cell) {
+    color: #717171;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+:global(.rdp-day_button) {
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+:global(.rdp-day_button:hover:not(:disabled)) {
+    background-color: rgba(0, 31, 63, 0.1);
+}
+
+:global(.rdp-day_disabled) {
+    opacity: 0.3;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+/* Add the 250 Euro Price inside the Day Button */
+:global(.rdp-day_button)::after {
+    content: '€250';
+    display: block;
+    font-size: 0.70rem;
+    font-weight: 500;
+    color: #717171;
+    margin-top: 2px;
+}
+
+/* Ensure the price turns white on solid blue selected bubbles */
+:global(.rdp-selected) :global(.rdp-day_button)::after {
+    color: white;
+}
+
+/* The middle of the range should keep the price text solid blue / gray for legibility */
+:global(.rdp-range_middle) :global(.rdp-day_button) {
+    color: #001f3f !important;
+}
+
+:global(.rdp-range_middle) :global(.rdp-day_button)::after {
+    color: #4a5d73;
+}
+
+/* Disabled days have no price */
+:global(.rdp-day_disabled) :global(.rdp-day_button)::after {
+    display: none;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@media (max-width: 900px) {
+    .bar {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        border-radius: 32px;
+        padding: 1rem;
+        width: 100%;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .field {
+        border-bottom: 1px solid #eee;
+        border-radius: 16px;
+        margin-bottom: 0.5rem;
+    }
+
+    .popoverBase.calendarOpen {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        max-width: 400px;
+        max-height: 90vh;
+        z-index: 2000;
+        animation: mobileScaleFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .popoverBase.guestOpen {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        max-width: 400px;
+        max-height: 90vh;
+        z-index: 2000;
+    }
+
+    @keyframes mobileScaleFadeIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -45%) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    .searchBtn {
+        margin: 0;
+        width: 100%;
+    }
+}
